@@ -132,19 +132,19 @@ Default canonical labels: `needs-triage`, `needs-info`, `ready-for-agent`, `read
 
 Single-context: one root `CONTEXT.md` plus `docs/adr/`. See `docs/agents/domain.md`.
 
-<!-- providence:start — written by Providence scripts/link-repo.sh. Edit the template in Providence (process/templates/project/AGENTS.md) and re-run the script; edits made here are overwritten. -->
-## Providence: where this project stands
+<!-- idea-pit:start — written by idea-pit scripts/link-repo.sh. Edit the template in idea-pit (process/templates/project/AGENTS.md) and re-run the script; edits made here are overwritten. -->
+## idea-pit: where this project stands
 
-This project is entry 005, "TeleCal", in Providence (`martin0x/Providence`, folder
+This project is entry 005, "TeleCal", in idea-pit (`martin0x/idea-pit`, folder
 `ideas/005-telecal/`). Its stop note lives there and only there.
 
-### Getting Providence
+### Getting idea-pit
 
-- **Local:** Providence sits next to this repo's main checkout, at `../Providence`. From
+- **Local:** idea-pit sits next to this repo's main checkout, at `../idea-pit`. From
   a git worktree that means next to the main checkout, not next to the worktree. If it
-  isn't there, clone `https://github.com/martin0x/Providence` into that place.
-- **Cloud session:** add `martin0x/Providence` to the session alongside this repo.
-- `git pull` Providence before reading it and again before writing to it. Another
+  isn't there, clone `https://github.com/martin0x/idea-pit` into that place.
+- **Cloud session:** add `martin0x/idea-pit` to the session alongside this repo.
+- `git pull` idea-pit before reading it and again before writing to it. Another
   session may have committed in the meantime.
 
 ### At the start of every session
@@ -157,10 +157,10 @@ say so, then carry on from the repo's state.
 ### When work stops
 
 When the founder says they are stopping, wrapping up or switching to something else, or
-when a Providence hook asks, record where things stand. Run this from the repo or
+when an idea-pit hook asks, record where things stand. Run this from the repo or
 worktree you are working in:
 
-    ../Providence/scripts/stop.sh 005-telecal \
+    ../idea-pit/scripts/stop.sh 005-telecal \
       --state "what is done and what is not, as of now" \
       --next "one step that someone could start cold" \
       --waiting "only what the founder must do: a decision, a review, a deploy" \
@@ -169,6 +169,6 @@ worktree you are working in:
 - One line per field. Write what is true in the repo now, not what was intended.
 - Leave out `--waiting` when nothing is waiting on the founder.
 - No secrets, tokens or customer data: the note is pushed to GitHub.
-- The script writes the note, then commits and pushes in Providence. Nothing in this
+- The script writes the note, then commits and pushes in idea-pit. Nothing in this
   repo changes, and you commit nothing here.
-<!-- providence:end -->
+<!-- idea-pit:end -->
