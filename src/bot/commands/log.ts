@@ -8,6 +8,9 @@ import { getTodayInTimezone, getYesterdayInTimezone, formatDate, DEFAULT_TIMEZON
 import { encodeLogCallback, encodeFoodsCallback, parseLogCallback, LogAction } from "../utils/callback-data"
 import { stripKeyboard, answerCallback } from "../utils/keyboard"
 import { smartReply, smartEdit } from "../utils/smart-reply"
+import { clearEditState } from "./edit"
+import { clearDeleteState } from "./delete"
+import { clearPendingSettings } from "./settings"
 
 const MONTHS: Record<string, number> = {
   jan: 0, january: 0,
@@ -95,6 +98,16 @@ export function parseLogArgs(args: string, timezone: string): { targetDate: stri
   return { targetDate: getTodayInTimezone(timezone), food: trimmed }
 }
 
+/**
+ * /edit, /delete and settings prompts are routed ahead of the log flow, so one
+ * left waiting would take the answer to the log flow's next question.
+ */
+export function stopOtherPrompts(userId: number): void {
+  clearEditState(userId)
+  clearDeleteState(userId)
+  clearPendingSettings(userId)
+}
+
 export function createLogCommand(
   logFlow: LogFlow,
   conversationsRepo: ConversationsRepository,
@@ -114,6 +127,7 @@ export function createLogCommand(
     const args = text.replace(/^\/\S+\s*/, "")
 
     const { targetDate, food } = parseLogArgs(args, timezone)
+    stopOtherPrompts(userId)
 
     if (food) {
       const result = await logFlow.startWithFood(userId, chatId, targetDate, food, provider)
